@@ -36,9 +36,21 @@
     return text.length;
   }
 
+  function passageNumber(starts, offset) {
+    let number = 0;
+    for (const start of starts) {
+      if (start > offset) break;
+      number++;
+    }
+    return number;
+  }
+
   function search() {
     const term = fold(q.value.trim());
-    if (term.length < 2) {
+    const numberMatch = /^(?:epistle\s+)?([0-9]{1,3})$/.exec(term);
+    const epistleNumber = numberMatch ? Number(numberMatch[1]) : 0;
+    const byNumber = epistleNumber >= 1 && epistleNumber <= entries.length;
+    if (term.length < 2 && !byNumber) {
       catalog.hidden = false;
       heading.hidden = false;
       results.innerHTML = '';
@@ -47,16 +59,21 @@
 
     catalog.hidden = true;
     heading.hidden = true;
-    const hits = entries.filter(entry => entry.title.includes(term) || entry.text.includes(term));
+    const hits = byNumber
+      ? entries.filter(entry => entry.epistle.n === epistleNumber)
+      : entries.filter(entry => entry.title.includes(term) || entry.text.includes(term));
     results.innerHTML = '<h2>Results (' + hits.length + ')</h2>' + hits.map(entry => {
       const epistle = entry.epistle;
-      const match = originalOffset(epistle.text, Math.max(0, entry.text.indexOf(term)));
-      const start = Math.max(0, match - 85);
-      const end = Math.min(epistle.text.length, match + 120);
+      const match = byNumber ? -1 : entry.text.indexOf(term);
+      const offset = match < 0 ? 0 : originalOffset(epistle.text, match);
+      const paragraph = match < 0 ? 0 : passageNumber(epistle.paragraphStarts || [], offset);
+      const target = paragraph ? '#p-' + paragraph : '';
+      const start = Math.max(0, offset - 85);
+      const end = Math.min(epistle.text.length, offset + 120);
       const excerpt = (start ? '…' : '') + epistle.text.slice(start, end) +
         (end < epistle.text.length ? '…' : '');
       return '<div class="result"><a href="epistles/' + String(epistle.n).padStart(3, '0') +
-        '.html">Epistle ' + epistle.n + ': ' + escapeHtml(epistle.title) +
+        '.html' + target + '">Epistle ' + epistle.n + ': ' + escapeHtml(epistle.title) +
         '</a><p>' + escapeHtml(excerpt) + '</p></div>';
     }).join('');
   }

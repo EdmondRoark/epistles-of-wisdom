@@ -22,3 +22,6 @@ ol.episodes{list-style:none;padding:0;max-width:750px}ol.episodes li{border-bott
 .article .source-title[lang=ar]{font-family:"Noto Naskh Arabic","Noto Sans Arabic","Segoe UI",sans-serif;direction:rtl;text-align:right;unicode-bidi:plaintext}.article p.endnote{border-bottom:1px solid #d8e0e6}
 
 .article .source-title[lang=ar]{font-family:"Noto Naskh Arabic","Noto Sans Arabic","Segoe UI",sans-serif;direction:rtl;text-align:right;unicode-bidi:plaintext}.article p.endnote{border-bottom:1px solid #d8e0e6}
+
+.article p[id^="p-"]{scroll-margin-top:24px}
+.article p[id^="p-"]:target{background:#e9f1f8;outline:5px solid #e9f1f8;border-radius:2px}
