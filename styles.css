@@ -25,3 +25,9 @@ ol.episodes{list-style:none;padding:0;max-width:750px}ol.episodes li{border-bott
 
 .article p[id^="p-"]{scroll-margin-top:24px}
 .article p[id^="p-"]:target{background:#e9f1f8;outline:5px solid #e9f1f8;border-radius:2px}
+
+.result summary{cursor:pointer;color:var(--accent);font-size:14px;width:fit-content}
+.result details p{padding:6px 0 6px 14px;border-left:2px solid var(--line)}
+.result details a{white-space:nowrap;margin-right:5px}
+.result mark{color:var(--ink);background:#f7e6ac}
+.result{overflow-wrap:anywhere}
