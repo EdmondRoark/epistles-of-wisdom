@@ -124,7 +124,7 @@ const base='https://edmondroark.github.io/epistles-of-wisdom/epistles/';
 const cite='JH. (2026). Epistles of Wisdom (Rasāʾil al-Ḥikma): Complete English Translation (Version 32). Zenodo. https://doi.org/10.5281/zenodo.25553020';
 const rows=[],lookup=new Map(), books=['I','II','III','IV','V','VI'], batch=12, storage='epistles.32.compare.1';
 let saved=[],available=true, focus='search', book='', page=0, hits=[], terms=[], current=1, pdfUrl='', timer, lastPos=0, back='search';
-const strip=x=>x.normalize('NFD').replace(/[\p{M}'\u02bb\u02bc\u02be\u02bf‘’]/gu,'').replace(/[‐‑‒–—−]/g,'-').toLowerCase();
+const strip=x=>x.normalize('NFD').replace(/[\p{M}'\u02bb\u02bc\u02be\u02bf‘’]/gu,'').replace(/[-‐‑‒–—−]/g,' ').toLowerCase();
 const fold=s=>strip(s).replace(/\s+/g,' ');
 const isWord=c=>!!c&&/[\p{L}\p{N}]/u.test(c);
 function make(tag,cls='',text=''){const e=document.createElement(tag);e.className=cls;e.textContent=text;return e}

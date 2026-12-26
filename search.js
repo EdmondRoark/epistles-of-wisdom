@@ -9,7 +9,7 @@
   function fold(text) {
     return text.normalize('NFD').replace(/\p{M}/gu, '')
       .replace(/['\u02bb\u02bc\u02be\u02bf\u2018\u2019]/g, '')
-      .replace(/[\u2010-\u2015\u2212]/g, '-').toLowerCase();
+      .replace(/[-\u2010-\u2015\u2212]/g, ' ').toLowerCase();
   }
 
   const entries = window.EPISTLES.map(epistle => {
@@ -77,7 +77,7 @@
   }
 
   function search() {
-    const term = fold(q.value.trim());
+    const term = fold(q.value).trim().replace(/\s+/g, ' ');
     const numberMatch = /^(?:epistle\s+)?([0-9]{1,3})$/.exec(term);
     const epistleNumber = numberMatch ? Number(numberMatch[1]) : 0;
     const byNumber = epistleNumber >= 1 && epistleNumber <= entries.length;
