@@ -60,3 +60,19 @@ ol.episodes{list-style:none;padding:0;max-width:750px}ol.episodes li{border-bott
 .guide .guide-nav{gap:.2rem 1rem}.book-jumps{gap:5px 14px}
 }
 @media print{.toggle-refs,.guide .guide-nav{display:none}.guide .route{break-inside:avoid}}
+
+.guide .source-book{border-top:1px solid var(--line)}
+.guide .source-book summary{padding:.65rem 0;color:var(--accent);cursor:pointer;font-weight:600}
+.guide .source-book summary:focus-visible{outline:3px solid #bd6c16}
+.guide .source-book ol{margin:.2rem 0 1.25rem;padding-left:2.5rem}
+.guide .source-book li{padding:.85rem 0;border-top:1px solid var(--line);font-size:.93rem;line-height:1.55;overflow-wrap:anywhere}
+.guide .source-book li::marker{font-weight:bold}
+.guide .source-book li:target{background:#e9f1f8;outline:4px solid #e9f1f8}
+.guide .source-book [lang=ar]{display:block;font:1.28rem/1.6 'Noto Naskh Arabic','Segoe UI',sans-serif;text-align:right;margin:.35rem 0}
+.guide .source-pages{font-size:.91rem;color:var(--muted)}
+.guide .source-pages a{display:inline-block}
+@media(min-width:720px){
+  .guide .source-names{display:grid;grid-template-columns:3fr 2fr;gap:1.5rem;align-items:baseline}
+  .guide .source-book [lang=ar]{margin:0}
+  .guide .source-pages{margin-top:.3rem}
+}

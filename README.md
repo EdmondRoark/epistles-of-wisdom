@@ -4,6 +4,12 @@ Read and search all 111 Druze Epistles of Wisdom (*Rasāʾil al-Ḥikma*, رسا
 
 [Concordance](https://edmondroark.github.io/epistles-of-wisdom/concordance.html) · [Reading guide](https://edmondroark.github.io/epistles-of-wisdom/guide.html) · [Read online](https://edmondroark.github.io/epistles-of-wisdom/) · [Download PDF](https://edmondroark.github.io/epistles-of-wisdom/downloads/Epistles_of_Wisdom_English_1-111_v32_PUBLIC.pdf) · [Download EPUB](https://edmondroark.github.io/epistles-of-wisdom/downloads/Epistles_of_Wisdom_English_1-111_v32_PUBLIC.epub) · [Download plain text](https://edmondroark.github.io/epistles-of-wisdom/downloads/Epistles_of_Wisdom_English_1-111_v32_PUBLIC.txt) · [About the edition](https://edmondroark.github.io/epistles-of-wisdom/about.html) · [Internet Archive](https://archive.org/details/epistles-of-wisdom-complete-english-translation-jh-2026)
 
+## Reading with page references
+
+The [reference EPUB](https://edmondroark.github.io/epistles-of-wisdom/downloads/Epistles_of_Wisdom_Reference_v32.epub) includes the complete version 32 translation, a reading guide and a finder for all 366 pages of the English PDF. Its paragraph numbers link to the online reader.
+
+[Browse the Arabic and English openings](https://edmondroark.github.io/epistles-of-wisdom/guide.html#openings) or [download the table as CSV](https://edmondroark.github.io/epistles-of-wisdom/downloads/Epistles_of_Wisdom_Arabic_English_Openings_v32.csv). Each entry gives the printed Arabic page, the corresponding page in the scan and the English PDF range. The Arabic labels are shortened and normalized. Use the linked scan for exact headings.
+
 ## Cite this edition
 
 JH. (2026). *Epistles of Wisdom (Rasāʾil al-Ḥikma): Complete English Translation* (Version 32). Zenodo. [10.5281/zenodo.25553020](https://doi.org/10.5281/zenodo.25553020).
