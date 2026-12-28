@@ -16,6 +16,7 @@
     button.setAttribute('aria-pressed', String(show));
     button.textContent = show ? 'Hide paragraph links' : 'Show paragraph links';
   });
+  const chapter = /\/epistles\/(\d{3})\.html$/.exec(location.pathname);
   for (const p of article.querySelectorAll('p[data-pages]')) {
     const bar = document.createElement('span');
     bar.className = 'ref-line';
@@ -28,6 +29,12 @@
     page.href = pdf + '#page=' + range.split('–')[0];
     page.textContent = (range.includes('–') ? 'PDF pp. ' : 'PDF p. ') + range;
     bar.append(permalink, ' · ', page);
+    if (chapter) {
+      const link = document.createElement('a');
+      link.href = '../concordance.html#q=&read=' + Number(chapter[1]) + '.' + p.id.slice(2);
+      link.textContent = 'Read in concordance';
+      bar.append(' · ', link);
+    }
     p.prepend(bar);
   }
 })();

@@ -89,7 +89,7 @@ footer{gap:6px}dialog{padding:21px}
 <button id="clear" class="outline">Clear</button></div>
 <div class="options"><div id="examples"><span>Try</span><button>intellect + soul</button><button>truth + falsehood</button><button>tawḥīd</button></div><label><input type="checkbox" id="whole" checked> Whole words</label></div>
 <div id="filter" aria-label="Filter by book"></div>
-<div id="resultsHead" tabindex="-1" class="line"><h2 id="stats" role="status"></h2><button id="csv" class="action">Export results ↓</button></div>
+<div id="resultsHead" tabindex="-1" class="line"><h2 id="stats" role="status"></h2><button id="copySearch" class="action">Copy search link</button><button id="csv" class="action">Export results ↓</button></div>
 <div id="results"></div><div class="pager" id="more"></div>
 </section>
 <section id="read" hidden>
@@ -108,6 +108,7 @@ footer{gap:6px}dialog{padding:21px}
 <dialog id="about" aria-labelledby="aboutHeading"><div class="line"><h2 id="aboutHeading">Using the concordance</h2><button id="close" class="action">Close</button></div>
 <p>Search runs entirely in this file. Try <b>soul</b> and <b>body</b> together, or clear the second field to find <b>soul</b> alone. Capitalization, diacritics and apostrophe-like marks are ignored. Use <b>tawhid</b> to find <b>tawḥīd</b>. Turn off whole words to include parts of words.</p>
 <p>Each field matches a literal phrase in order. The two terms can occur in either order and can overlap. A paragraph counts once, however many times a term occurs. The six bars show raw paragraph counts by book. Choose a book to filter the results.</p>
+<p><b>Copy search link</b> includes both terms, the whole-word setting, the book and the results page. It opens the online concordance, even if you copied it from a downloaded file. Your comparison list stays private.</p>
 <p>The index includes the numbered paragraphs, divider and textual endnotes. It excludes titles. Use <b>Read</b> to browse by title or number. Choose a PDF link to open the English edition at the first page of the passage. Some PDF apps ignore the page number.</p>
 <p>Choose <b>Add to compare</b> under any passage, then <b>Compare</b> to read your selections side by side. Save quotations in a text file or export search results as CSV. Selections stay in this browser where storage is available. Save a copy before closing the file.</p>
 <h3>About the text</h3>
@@ -123,7 +124,7 @@ const $=id=>document.getElementById(id), chapters=JSON.parse($('source').textCon
 const base='https://edmondroark.github.io/epistles-of-wisdom/epistles/';
 const cite='JH. (2026). Epistles of Wisdom (Rasāʾil al-Ḥikma): Complete English Translation (Version 32). Zenodo. https://doi.org/10.5281/zenodo.25553020';
 const rows=[],lookup=new Map(), books=['I','II','III','IV','V','VI'], batch=12, storage='epistles.32.compare.1';
-let saved=[],available=true, focus='search', book='', page=0, hits=[], terms=[], current=1, pdfUrl='', timer, lastPos=0, back='search';
+let saved=[],available=true, focus='search', book='', page=0, hits=[], terms=[], current=1, paragraph=1, pdfUrl='', timer, lastPos=0, back='search';
 const strip=x=>x.normalize('NFD').replace(/[\p{M}'\u02bb\u02bc\u02be\u02bf‘’]/gu,'').replace(/[-‐‑‒–—−]/g,' ').toLowerCase();
 const fold=s=>strip(s).replace(/\s+/g,' ');
 const isWord=c=>!!c&&/[\p{L}\p{N}]/u.test(c);
@@ -223,7 +224,42 @@ function article(r,reading=false){
  tools.append(pin,button('Copy with citation',()=>copy(r)),external('Online text ↗',r.url));
  a.append(tools);return a
 }
-function search(reset=true){
+// Keep searches and reading positions in the fragment. Comparison lists stay local.
+function fragment(reading=false){
+ const p=new URLSearchParams(),a=$('first').value,b=$('second').value;
+ if(a!=='soul'||b!=='body'){p.set('q',a);if(b)p.set('and',b)}
+ if(!$('whole').checked)p.set('whole','0');
+ if(book)p.set('book',book);
+ if(page)p.set('page',page+1);
+ if(reading)p.set('read',current+'.'+paragraph);
+ const value=p.toString();
+ return value?'#'+value:''
+}
+function remember(){
+ const hash=fragment(focus==='read'&&back!=='compare');
+ if(location.hash===hash)return;
+ const url=new URL(location.href);url.hash=hash;
+ try{history.replaceState(null,'',url)}catch{} // Some local viewers disallow history changes.
+}
+function restore(){
+ const p=new URLSearchParams(location.hash.slice(1));
+ const target=lookup.get(p.get('read'));
+ const custom=p.has('q')||p.has('and');
+ $('first').value=custom?(p.get('q')||'').slice(0,120):'soul';
+ $('second').value=custom?(p.get('and')||'').slice(0,120):'body';
+ $('whole').checked=p.get('whole')!=='0';
+ book=books.includes(p.get('book'))?p.get('book'):'';
+ page=/^[1-9]\d{0,3}$/.test(p.get('page'))?Number(p.get('page'))-1:0;
+ lastPos=0;show('search',false);search(false,false);
+ if(target)read(target.n,target.j);
+ else{remember();if(page)$('resultsHead').scrollIntoView()}
+}
+$('copySearch').onclick=async()=>{
+ const url=document.querySelector('link[rel=canonical]').href+fragment();
+ try{await navigator.clipboard.writeText(url);flash('Search link copied.')}
+ catch{saveText(url+'\n','Epistles-v32-search.txt');flash('Clipboard unavailable. Saved a text copy instead.')}
+};
+function search(reset=true,update=true){
  if(reset){book='';page=0}
  terms=['first','second'].map(id=>fold($(id).value).trim());
  const full=rows.filter(r=>terms.every(q=>!q||positions(r.key,q,true).length));
@@ -240,7 +276,8 @@ function search(reset=true){
  hits=full.filter(r=>!book||r.b===book);
  const num=hits.length, count=new Set(hits.map(r=>r.n)).size;
  $('stats').textContent=num.toLocaleString('en')+(num===1?' paragraph':' paragraphs')+' in '+count+(count===1?' epistle':' epistles');
- $('csv').disabled=!num;renderHits()
+ if(page*batch>=num)page=0;
+ $('csv').disabled=!num;renderHits();if(update)remember()
 }
 function renderHits(){
  const result=$('results'),pager=$('more'),start=batch*page;
@@ -254,8 +291,8 @@ function renderHits(){
  }
  sync()
 }
-function step(delta){page+=delta;renderHits();$('resultsHead').focus({preventScroll:true});$('resultsHead').scrollIntoView()}
-function show(view){
+function step(delta){page+=delta;renderHits();remember();$('resultsHead').focus({preventScroll:true});$('resultsHead').scrollIntoView()}
+function show(view,update=true){
  if(focus==='search'&&view!=='search')lastPos=scrollY;
  focus=view;
  for(const mode of ['search','read','compare']){
@@ -263,6 +300,7 @@ function show(view){
   if(mode===view)$(mode+'Tab').setAttribute('aria-current','page');else $(mode+'Tab').removeAttribute('aria-current');
  }
  if(view==='compare')comparison();
+ if(update)remember();
  window.scrollTo(0,view==='search'?lastPos:0)
 }
 function choose(n,j=1){
@@ -272,7 +310,7 @@ function choose(n,j=1){
 function read(n,j=1,scroll=true){
  if(focus!=='read')back=focus;
  $('return').textContent=back==='compare'?'← Compare':'← Search results';
- current=n;show('read');choose(n,j);
+ current=n;paragraph=j;show('read');choose(n,j);
  const [b,title,ar,ps]=chapters[n-1],chapter=$('chapter');
  chapter.replaceChildren(make('h2','','Epistle '+n+' · '+title));
  if(ar){const h=make('p','arab',ar);h.lang='ar';h.dir='rtl';chapter.append(h)}
@@ -316,10 +354,11 @@ $('clear').onclick=()=>{preset('');$('first').focus()};
 $('choose').onchange=()=>choose(+$('choose').value);
 $('jump').onclick=()=>read(+$('choose').value,+$('para').value);
 $('searchTab').onclick=()=>{if(focus==='search')lastPos=0;show('search')};
-$('readTab').onclick=()=>read(current,1,false);
+$('readTab').onclick=()=>read(current,paragraph);
 $('compareTab').onclick=()=>show('compare');
 $('return').onclick=()=>show(back);
 $('info').onclick=$('help').onclick=()=>$('about').showModal();$('close').onclick=()=>$('about').close();
-search()
+window.addEventListener('hashchange',restore);
+restore()
 })();
 </script></body></html>

@@ -76,7 +76,43 @@
       escapeHtml(text.slice(end, right)) + (right < limit ? '…' : '');
   }
 
+  // A paragraph pointer uses ¶ or a label. A bare 24:39 is a verse reference.
+  function pointer(value) {
+    const input = value.trim();
+    const ref = /^(?:book\s+[ivx]+\s*·\s*)?(?:epistle\s+)?(\d{1,3})\s*[·,]?\s*(?:¶|para(?:graph)?\.?)\s*(\d{1,3})(?:\s*·\s*endnote)?(?:\s*·\s*(?:pdf\s+)?pp?\.\s*\d+(?:[–-]\d+)?)?$/i.exec(input)
+      || /^(?:https:\/\/edmondroark\.github\.io\/epistles-of-wisdom\/)?epistles\/(\d{3})\.html#p-(\d{1,3})$/i.exec(input);
+    if (!ref) return;
+    const n = Number(ref[1]), j = Number(ref[2]);
+    const epistle = entries[n - 1]?.epistle;
+    if (epistle && j > 0 && j <= epistle.paragraphStarts.length) return { epistle, j };
+  }
+
+  // Pasting a complete quotation must not put the quotation itself in the URL.
+  q.addEventListener('paste', event => {
+    const lines = event.clipboardData?.getData('text/plain').split(/\r?\n/);
+    if (!lines || lines.length < 3) return;
+    const refs = lines.map(pointer).filter(Boolean);
+    if (refs.length !== 2 || refs[0].epistle !== refs[1].epistle || refs[0].j !== refs[1].j) return;
+    event.preventDefault();
+    q.value = refs[0].epistle.n + ' ¶ ' + refs[0].j;
+    updateSearch();
+  });
+
   function search() {
+    const ref = pointer(q.value);
+    if (ref) {
+      const { epistle, j } = ref;
+      const start = epistle.paragraphStarts[j - 1];
+      const end = epistle.paragraphStarts[j];
+      const text = epistle.text.slice(start, end === undefined ? end : end - 1);
+      const path = 'epistles/' + String(epistle.n).padStart(3, '0') + '.html#p-' + j;
+      catalog.hidden = heading.hidden = true;
+      results.innerHTML = '<h2>Epistle ' + epistle.n + ' · ¶ ' + j + '</h2>' +
+        '<div class="result"><a href="' + path + '">' + escapeHtml(epistle.title) +
+        '</a><p>' + escapeHtml(text) + '</p><a href="concordance.html#q=&amp;read=' +
+        epistle.n + '.' + j + '">Read in concordance</a></div>';
+      return;
+    }
     const term = fold(q.value).trim().replace(/\s+/g, ' ');
     const numberMatch = /^(?:epistle\s+)?([0-9]{1,3})$/.exec(term);
     const epistleNumber = numberMatch ? Number(numberMatch[1]) : 0;
@@ -135,6 +171,7 @@
     history.replaceState(null, '', url);
   }
 
+  q.placeholder = 'Number, name, phrase, or 16 ¶ 5';
   q.addEventListener('input', updateSearch);
   document.getElementById('searchForm').addEventListener('submit', event => {
     event.preventDefault();
