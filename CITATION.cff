@@ -2,11 +2,13 @@ cff-version: 1.2.0
 message: "To cite this English edition, please use the citation below."
 title: "Epistles of Wisdom: Complete English Translation"
 authors:
-  - family-names: JH
+  - family-names: H
+    given-names: Jayson
 preferred-citation:
   type: book
   authors:
-    - family-names: JH
+    - family-names: H
+      given-names: Jayson
   title: "Epistles of Wisdom (Rasāʾil al-Ḥikma): Complete English Translation"
   publisher:
     name: Zenodo

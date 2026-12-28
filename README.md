@@ -12,6 +12,6 @@ The [reference EPUB](https://edmondroark.github.io/epistles-of-wisdom/downloads/
 
 ## Cite this edition
 
-JH. (2026). *Epistles of Wisdom (Rasāʾil al-Ḥikma): Complete English Translation* (Version 32). Zenodo. [10.5281/zenodo.25553020](https://doi.org/10.5281/zenodo.25553020).
+Jayson H. (2026). *Epistles of Wisdom (Rasāʾil al-Ḥikma): Complete English Translation* (Version 32). Zenodo. [10.5281/zenodo.25553020](https://doi.org/10.5281/zenodo.25553020).
 
 Include the epistle number when citing a passage. The [collection DOI](https://doi.org/10.5281/zenodo.24014426) points to the latest archived edition.
