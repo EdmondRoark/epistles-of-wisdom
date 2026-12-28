@@ -9,14 +9,15 @@
   function fold(text) {
     return text.normalize('NFD').replace(/\p{M}/gu, '')
       .replace(/['\u02bb\u02bc\u02be\u02bf\u2018\u2019]/g, '')
-      .replace(/[-\u2010-\u2015\u2212]/g, ' ').toLowerCase();
+      .replace(/[-\u2010-\u2015\u2212]/g, ' ').replace(/\s+/g, ' ').toLowerCase();
   }
 
   const entries = window.EPISTLES.map(epistle => {
     const starts = epistle.paragraphStarts;
     const paragraphs = starts.map((start, i) =>
       epistle.text.slice(start, i + 1 < starts.length ? starts[i + 1] - 1 : undefined));
-    const folded = paragraphs.map(fold);
+    // Do not add a second space at a paragraph break next to a dash.
+    const folded = paragraphs.map(part => fold(part).trim());
     let length = 0;
     const offsets = folded.map(part => {
       const offset = length;
@@ -36,9 +37,15 @@
   function originalOffset(text, target) {
     let offset = 0;
     let foldedOffset = 0;
+    let space = false;
     for (const char of text) {
-      if (foldedOffset >= target) return offset;
-      foldedOffset += fold(char).length;
+      const part = fold(char);
+      // A dash beside a space, or two consecutive dashes, contributes one space.
+      if (foldedOffset >= target && !(space && part === ' ')) return offset;
+      if (part && !(space && part === ' ')) {
+        foldedOffset += part.length;
+        space = part === ' ';
+      }
       offset += char.length;
     }
     return text.length;
@@ -64,9 +71,11 @@
     const { i, pos } = match;
     const base = paragraphStarts[i];
     const relative = pos - entry.offsets[i];
-    const part = text.slice(base, paragraphStarts[i + 1]);
-    let begin = base + originalOffset(part, relative);
-    while (begin < text.length && !fold(text[begin])) begin++;
+    let first = base;
+    while (first < text.length && !fold(text[first]).trim()) first++;
+    const part = text.slice(first, paragraphStarts[i + 1]);
+    let begin = first + originalOffset(part, relative);
+    while (begin < text.length && !fold(text[begin]).trim()) begin++;
     const end = begin + originalOffset(text.slice(begin), term.length);
     const left = Math.max(base, begin - 85);
     const limit = paragraphStarts[i + 1] === undefined ? text.length : paragraphStarts[i + 1] - 1;
@@ -113,7 +122,7 @@
         epistle.n + '.' + j + '">Read in concordance</a></div>';
       return;
     }
-    const term = fold(q.value).trim().replace(/\s+/g, ' ');
+    const term = fold(q.value).trim();
     const numberMatch = /^(?:epistle\s+)?([0-9]{1,3})$/.exec(term);
     const epistleNumber = numberMatch ? Number(numberMatch[1]) : 0;
     const byNumber = epistleNumber >= 1 && epistleNumber <= entries.length;
