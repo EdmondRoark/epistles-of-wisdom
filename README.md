@@ -12,7 +12,7 @@ The [reference EPUB](https://edmondroark.github.io/epistles-of-wisdom/downloads/
 
 [Browse the Arabic and English openings](https://edmondroark.github.io/epistles-of-wisdom/guide.html#openings) or [download the table as CSV](https://edmondroark.github.io/epistles-of-wisdom/downloads/Epistles_of_Wisdom_Arabic_English_Openings_v32.csv). Each entry gives the printed Arabic page, the corresponding page in the scan and the English PDF range. The Arabic labels are shortened and normalized. Use the linked scan for exact headings.
 
-[English research corpus (TEI XML and CSV, 1.5 MB)](https://edmondroark.github.io/epistles-of-wisdom/downloads/Epistles_of_Wisdom_Research_Corpus_v32.zip) · Match 3,217 numbered paragraphs to the English PDF pages on which they appear. The files mark endnotes and identify the 98 paragraphs that span two pages.
+[English research corpus](https://edmondroark.github.io/epistles-of-wisdom/corpus.html) ([TEI XML and CSV, 1.5 MB](https://edmondroark.github.io/epistles-of-wisdom/downloads/Epistles_of_Wisdom_Research_Corpus_v32.zip)) · Match 3,217 numbered paragraphs to the English PDF pages on which they appear. The files mark endnotes and identify the 98 paragraphs that span two pages.
 
 ## Cite this edition
 
