@@ -6,6 +6,8 @@ Read and search all 111 Druze Epistles of Wisdom (*Rasāʾil al-Ḥikma*, رسا
 
 ## Reading with page references
 
+Use the [page finder](https://edmondroark.github.io/epistles-of-wisdom/pages.html) to read the paragraphs on an [English PDF page](https://edmondroark.github.io/epistles-of-wisdom/pages.html#pdf=221) or find an opening by title, epistle number, [Arabic printed page](https://edmondroark.github.io/epistles-of-wisdom/pages.html#print=432) or [scan page](https://edmondroark.github.io/epistles-of-wisdom/pages.html#scan=429). When a page falls between two Arabic openings, both are shown. The finder uses the published opening table and does not infer an Arabic page for each English paragraph.
+
 The [reference EPUB](https://edmondroark.github.io/epistles-of-wisdom/downloads/Epistles_of_Wisdom_Reference_v32.epub) includes the complete version 32 translation, a reading guide and a finder for all 366 pages of the English PDF. Its paragraph numbers link to the online reader.
 
 [Browse the Arabic and English openings](https://edmondroark.github.io/epistles-of-wisdom/guide.html#openings) or [download the table as CSV](https://edmondroark.github.io/epistles-of-wisdom/downloads/Epistles_of_Wisdom_Arabic_English_Openings_v32.csv). Each entry gives the printed Arabic page, the corresponding page in the scan and the English PDF range. The Arabic labels are shortened and normalized. Use the linked scan for exact headings.

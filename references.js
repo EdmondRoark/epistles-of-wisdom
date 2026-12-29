@@ -17,6 +17,12 @@
     button.textContent = show ? 'Hide paragraph links' : 'Show paragraph links';
   });
   const chapter = /\/epistles\/(\d{3})\.html$/.exec(location.pathname);
+  if (chapter) {
+    const finder = document.createElement('a');
+    finder.href = '../pages.html#epistle=' + Number(chapter[1]);
+    finder.textContent = 'Arabic and English pages';
+    tools.append(' · ', finder);
+  }
   for (const p of article.querySelectorAll('p[data-pages]')) {
     const bar = document.createElement('span');
     bar.className = 'ref-line';

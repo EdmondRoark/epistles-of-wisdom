@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Page finder · Epistles of Wisdom</title>
+<meta name="description" content="Find an epistle from an English PDF page, an Arabic printed page, a scan number or a title in either language. Link directly to a numbered paragraph of the English edition.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath fill='%23162e48' d='M0 0h36v36H0z'/%3E%3Cpath fill='none' stroke='%23f5e5bb' stroke-width='2' d='M18 9L5 6v21l13 3 13-3V6L18 9v21'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://edmondroark.github.io/epistles-of-wisdom/pages.html">
+<link rel="stylesheet" href="styles.css">
+<style>
+[hidden]{display:none!important}
+header{display:flex;justify-content:space-between;gap:8px 30px;flex-wrap:wrap}
+header a{color:white}
+main{max-width:870px}
+.intro{font:1.15rem/1.55 Georgia,serif;max-width:38em}
+h1{font:normal clamp(2.15rem,5vw,3rem)/1.15 Georgia,serif;letter-spacing:-.02em;margin-bottom:12px}
+h2{margin:0;font:normal 1.75rem/1.25 Georgia,serif}
+h3{font-size:1.02rem;line-height:1.5;margin:4px 0 7px}
+form{display:grid;grid-template-columns:minmax(180px,2fr) minmax(130px,3fr) auto;gap:14px;align-items:end}
+label{font-size:.9rem;color:var(--muted);font-weight:550}
+select,input,button{display:block;box-sizing:border-box;font:normal 1rem/1.4 system-ui,sans-serif;border:1px solid #8599aa;border-radius:4px;background:white;color:var(--ink);height:46px;padding:0 12px;margin-top:4px;width:100%}
+button{background:#184770;color:white;border-color:#184770;cursor:pointer;font-weight:600;padding:0 24px}
+button:hover{background:#0b3458}
+select:focus-visible{outline:3px solid #bd6c16}
+.examples,.pager,.links{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;font-size:.9rem;color:var(--muted)}
+.examples{margin-top:12px}
+#found{margin-top:28px;border-top:2px solid #456684;padding-top:22px;overflow-wrap:anywhere;scroll-margin-top:16px}
+#found:empty{display:none}
+.pager{justify-content:space-between;align-items:center;margin:0 0 12px}
+.pager a,.links a{display:inline-block;padding:3px 0}
+.opening{border-top:1px solid var(--line);padding:18px 0 14px}
+.opening:first-of-type{margin-top:14px}
+.opening .topline{margin:0;font-size:.8rem}
+.arabic{font:1.42rem/1.55 'Noto Naskh Arabic','Segoe UI',sans-serif;margin:.3rem 0}
+.opening .links{gap:3px 22px}
+.small{font-size:.91rem;color:var(--muted);margin:.7rem 0}
+.passage{padding:17px 0 19px;border-top:1px solid var(--line);break-inside:avoid}
+.passage p{margin:.35rem 0 0;font:1.2rem/1.7 Georgia,serif;max-width:72ch}
+.passage small{font-size:.86rem;color:var(--muted)}
+.passage.note p{font:1rem/1.6 system-ui,sans-serif}
+footer{font-size:.9rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin-top:22px}
+@media(max-width:600px){
+ form{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}
+ form label:first-child{grid-column:1/-1}
+ header{font-size:.9rem}
+ .passage p{font-size:1.12rem}
+}
+@media print{
+ header,form,.examples,.pager a,.intro,main>.topline,h1{display:none}
+ main{padding:0}#found{margin-top:0}.passage p{font-size:11pt}
+}
+</style>
+</head>
+<body>
+<header><a href="index.html">Rasāʾil al-Ḥikma · Epistles of Wisdom</a><nav><a href="guide.html#openings">Opening table</a> · <a href="concordance.html">Concordance</a></nav></header>
+<main>
+<p class="topline">English edition · Version 32</p>
+<h1>Page finder</h1>
+<p class="intro">Read the passages on an English PDF page, find an Arabic opening or look up a title in either language.</p>
+<form id="lookup" role="search" hidden>
+<label>Look up
+<select id="kind">
+<option value="pdf">English PDF page</option>
+<option value="print">Arabic printed page</option>
+<option value="scan">Arabic scan page</option>
+<option value="epistle">Epistle number</option>
+<option value="title">Arabic or English title</option>
+</select></label>
+<label><span id="label">Page 1–366</span><input type="search" dir="auto" id="query" maxlength="240" autocomplete="off" inputmode="numeric" required></label>
+<button type="submit">Find</button>
+</form>
+<nav class="examples" aria-label="Examples" hidden>Try
+<a href="#pdf=221">English p. 221</a>
+<a href="#print=432">Arabic p. 432</a>
+<a href="#scan=429">Scan 429</a>
+<a href="#title=النساء" dir="rtl" lang="ar">النساء</a>
+<a href="#title=soul">Soul</a>
+</nav>
+<p id="loading" class="small">The interactive finder requires JavaScript and the edition data. You can also <a href="guide.html#openings">browse the opening table</a>.</p>
+<section id="found" aria-live="polite" aria-label="Results" tabindex="-1"></section>
+<footer>
+<p>English page numbers refer to the <a href="downloads/Epistles_of_Wisdom_English_1-111_v32_PUBLIC.pdf">version 32 PDF</a>. Paragraph links open the full text. Line breaks and spacing are normalized.</p>
+<p>Arabic references use the 1986 printing and its 805-page scan. The table records where each epistle begins. Short Arabic titles use normalized spelling. For exact headings, consult the scan.</p>
+<p><a href="downloads/Epistles_of_Wisdom_Arabic_English_Openings_v32.csv" download>Opening table (CSV)</a> · <a href="about.html#cite">Cite this edition</a> · Jayson H · <a href="https://doi.org/10.5281/zenodo.25553020">10.5281/zenodo.25553020</a></p>
+</footer>
+</main>
+<script src="search_data.js"></script>
+<script src="page_data.js"></script>
+<script src="pages.js"></script>
+</body>
+</html>
