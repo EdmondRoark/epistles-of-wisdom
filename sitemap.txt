@@ -116,3 +116,4 @@ https://edmondroark.github.io/epistles-of-wisdom/concordance.html
 https://edmondroark.github.io/epistles-of-wisdom/pages.html
 https://edmondroark.github.io/epistles-of-wisdom/corpus.html
 https://edmondroark.github.io/epistles-of-wisdom/arabic.html
+https://edmondroark.github.io/epistles-of-wisdom/de-sacy.html
