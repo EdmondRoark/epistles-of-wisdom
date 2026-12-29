@@ -1,4 +1,4 @@
-"""Build the page finder from the public v32 PDF, opening table and search index.
+"""Build the page finder from the public v33 PDF, opening table and search index.
 
 Run python build_search_index.py, then python build_pages.py (requires PyMuPDF).
 Use PDF text for alignment only. All displayed English comes from search_data.js.
@@ -14,8 +14,8 @@ import pymupdf
 
 ROOT = Path(__file__).resolve().parent
 BASE = 'https://edmondroark.github.io/epistles-of-wisdom/'
-PDF = 'downloads/Epistles_of_Wisdom_English_1-111_v32_PUBLIC.pdf'
-CSV = 'downloads/Epistles_of_Wisdom_Arabic_English_Openings_v32.csv'
+PDF = 'downloads/Epistles_of_Wisdom_English_1-111_v33_PUBLIC.pdf'
+CSV = 'downloads/Epistles_of_Wisdom_Arabic_English_Openings_v33.csv'
 
 
 def key(s):

@@ -39,7 +39,10 @@
       const link = document.createElement('a');
       link.href = '../concordance.html#q=&read=' + Number(chapter[1]) + '.' + p.id.slice(2);
       link.textContent = 'Read in concordance';
-      bar.append(' · ', link);
+      const arabic = document.createElement('a');
+      arabic.href = '../arabic.html#e=' + Number(chapter[1]) + '&p=' + p.id.slice(2);
+      arabic.textContent = 'Arabic pages';
+      bar.append(' · ', arabic, ' · ', link);
     }
     p.prepend(bar);
   }
